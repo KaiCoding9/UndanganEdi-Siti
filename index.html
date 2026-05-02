@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Pernikahan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: url('foto/bg.png') no-repeat center center/cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CARD */
+.overlay {
+    position: relative;
+    backdrop-filter: blur(12px);
+    background: rgba(255,255,255,0.25);
+    border: 2px solid rgba(255,255,255,0.4);
+    width: 90%;
+    max-width: 360px;
+    padding: 25px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: fadeIn 1.5s ease;
+}
+
+/* 🌸 BUNGA KIRI ATAS */
+.overlay::before {
+    content: "";
+    position: absolute;
+    top: -30px;
+    left: -20px;
+    width: 140px;
+    height: 140px;
+    background: url('foto/bunga1.png') no-repeat center/contain;
+    opacity: 0.95;
+}
+
+/* 🌸 BUNGA KANAN ATAS */
+.overlay::after {
+    content: "";
+    position: absolute;
+    top: -30px;
+    right: -20px;
+    width: 140px;
+    height: 140px;
+    background: url('foto/bunga2.png') no-repeat center/contain;
+    opacity: 0.95;
+}
+
+/* ANIMASI */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* GARIS HIAS */
+.garis {
+    width: 60px;
+    height: 2px;
+    background: #b08968;
+    margin: 10px auto;
+}
+
+/* TEKS */
+.kepada {
+    font-size: 14px;
+}
+
+.nama-tamu {
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* JUDUL */
+.judul {
+    font-family: 'Great Vibes', cursive;
+    font-size: 34px;
+}
+
+/* NAMA */
+.nama {
+    font-family: 'Great Vibes', cursive;
+    font-size: 28px;
+    color: #b08968;
+    margin-bottom: 10px;
+}
+
+/* FOTO */
+.foto {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%; /* INI YANG BUAT BULAT */
+    margin: 15px auto;
+    display: block;
+    border: 4px solid white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* BUTTON */
+.btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #d4a373, #b08968);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    cursor: pointer;
+    font-family: 'Great Vibes', cursive;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+/* RESPONSIVE */
+@media (max-width: 400px) {
+    .judul { font-size: 28px; }
+    .nama { font-size: 24px; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musik" loop>
+    <source src="musik/music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="overlay">
+    <div class="kepada">Kepada Yth:</div>
+    <div class="nama-tamu">Tamu Undangan</div>
+
+    <div class="garis"></div>
+
+    <div class="judul">Undangan Pernikahan</div>
+    <div class="nama">Edi & Siti</div>
+
+    <div class="garis"></div>
+
+    <img src="foto/halaman1.jpeg" class="foto">
+
+    <button class="btn" onclick="bukaUndangan()">Buka Undangan</button>
+</div>
+
+<script>
+// autoplay musik saat klik
+function startMusic() {
+    document.getElementById("musik").play().catch(()=>{});
+    document.removeEventListener("click", startMusic);
+    document.removeEventListener("touchstart", startMusic);
+}
+
+document.addEventListener("click", startMusic);
+document.addEventListener("touchstart", startMusic);
+
+// pindah halaman
+function bukaUndangan() {
+    window.location.href = "halaman1.html";
+}
+</script>
+
+</body>
+</html>

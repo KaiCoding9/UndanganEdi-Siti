@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Pernikahan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: url('foto/bg.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* HERO ATAS PAGE 1 */
+.hero-top {
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 32px;
+    color: #b08968;
+    margin-bottom: 15px;
+    animation: fadeTop 1.5s ease;
+}
+.hero-top span {
+    font-size: 38px;
+}
+.hero-top::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: #d4a373;
+    margin: 10px auto;
+}
+@keyframes fadeTop {
+    from {opacity: 0; transform: translateY(-20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* SECTION */
+.section {
+    min-height: 50vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+/* CARD */
+.overlay {
+    background: rgba(255,255,255,0.92);
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    width: 100%;
+    max-width: 420px;
+    animation: muncul 1s ease;
+}
+
+/* ANIMASI */
+@keyframes muncul {
+    from {opacity:0; transform: scale(0.9);}
+    to {opacity:1; transform: scale(1);}
+}
+
+.fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1s;
+}
+.fade-up.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* FONT */
+.judul {
+    font-family: 'Great Vibes', cursive;
+    font-size: 30px;
+}
+
+.isi {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    margin-top: 10px;
+    color: #333;
+}
+
+.nama {
+    font-family: 'Great Vibes', cursive;
+    font-size: 26px;
+    color: #b08968;
+    margin-top: 8px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px #d4a373; }
+    to { text-shadow: 0 0 15px #d4a373; }
+}
+
+.nama-orangtua {
+    font-size: 14px;
+    color: #333;
+}
+
+/* AYAT */
+.ayat {
+    margin-top: 15px;
+    padding: 15px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.arab {
+    font-size: 22px;
+    direction: rtl;
+    text-align: right;
+    line-height: 1.8;
+}
+.arti {
+    margin-top: 10px;
+    font-size: 14px;
+    font-style: italic;
+    color: #555;
+}
+
+/* COUNTDOWN */
+.countdown-box {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+.time {
+    background: #fff;
+    padding: 8px;
+    border-radius: 10px;
+    width: 55px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.time span {
+    display:block;
+    font-weight: bold;
+    color: #d4a373;
+}
+
+/* BUTTON */
+.btn {
+    margin-top: 15px;
+    padding: 10px;
+    background: #d4a373;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.3s;
+}
+.btn:hover {
+    transform: scale(1.05);
+}
+
+/* ALBUM */
+.album {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 8px;
+    margin-top: 15px;
+}
+.album img {
+    width: 100%;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: 0.4s;
+}
+.album img:hover {
+    transform: scale(1.1);
+}
+
+/* FORM */
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+/* MAP */
+iframe {
+    width: 100%;
+    height: 200px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+/* RESPONSIVE */
+@media(max-width:480px){
+    .judul {font-size:26px;}
+    .nama {font-size:22px;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musik" loop>
+<source src="musik/music.mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<section class="section"><div class="overlay fade-up">
+
+<div class="hero-top">
+    The Wedding Of<br>
+    <span>Edi & Siti</span>
+</div>
+
+<div class="judul">Undangan Pernikahan</div>
+
+<div class="isi">
+Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa,  
+kami bermaksud menyelenggarakan acara pernikahan putra-putri kami.
+</div>
+
+<div class="nama">Edi Sujana</div>
+<div class="nama">&</div>
+<div class="nama">Siti Salbiah</div>
+</div></section>
+
+<!-- PAGE 2 -->
+<section class="section"><div class="overlay fade-up">
+<div class="judul">Keluarga Mempelai</div>
+
+<div class="isi">Edi Sujana Putra dari:</div>
+<div class="nama-orangtua">Bapak Asnawi (Alm) & Ibu Fatimah (Alm)</div>
+
+<img src="foto/burung merpati.png" width="150">
+
+<div class="isi">Siti Salbiah Putri dari:</div>
+<div class="nama-orangtua">Bapak Sirajudin & Ibu Nurul Faridah</div>
+</div></section>
+
+<!-- PAGE 3 -->
+<section class="section"><div class="overlay fade-up">
+<div class="judul">Waktu & Lokasi</div>
+
+<div class="isi"><b>Akad Nikah</b></div>
+<div class="nama-orangtua">Minggu, 10 Mei 2026</div>
+<div class="nama-orangtua">Pukul 08:00 WITA</div>
+
+<div class="countdown-box">
+<div class="time"><span id="hari">0</span><p>Hari</p></div>
+<div class="time"><span id="jam">0</span><p>Jam</p></div>
+<div class="time"><span id="menit">0</span><p>Menit</p></div>
+<div class="time"><span id="detik">0</span><p>Detik</p></div>
+</div>
+
+<div class="isi"><b>Lokasi Acara</b></div>
+<div class="nama-orangtua">
+Pemakuan Laut RT 01<br>
+Kecamatan Sungai Tabuk<br>
+Kabupaten Banjar
+</div>
+
+<iframe src="https://www.google.com/maps?q=-3.3115,114.6978&output=embed"></iframe>
+</div></section>
+
+<!-- AYAT -->
+<section class="section"><div class="overlay fade-up">
+<div class="judul">Ayat Suci Al-Qur'an</div>
+
+<div class="ayat">
+<div class="arab">
+وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+</div>
+<div class="arti">
+"Dan Dia menjadikan di antaramu rasa kasih dan sayang."  
+(QS. Ar-Rum: 21)
+</div>
+</div>
+</div></section>
+
+<!-- PAGE 4 -->
+<section class="section"><div class="overlay fade-up">
+<div class="judul">Album Kenangan</div>
+
+<div class="album">
+<img src="foto/foto1.jpeg">
+<img src="foto/foto2.jpeg">
+<img src="foto/foto3.jpeg">
+<img src="foto/foto4.jpeg">
+</div>
+</div></section>
+
+<!-- PAGE 5 -->
+<section class="section"><div class="overlay fade-up">
+
+<div class="judul">Doa & Donasi</div>
+
+<div class="isi">Kehadiran dan doa restu Anda merupakan hadiah terindah bagi kami.</div>
+
+<div class="isi"><b>Transfer BCA</b></div>
+<div class="nama-orangtua">0512309036</div>
+<div class="nama-orangtua">a.n Edi Sujana</div>
+
+<button class="btn" onclick="copyRek()">Salin Rekening</button>
+
+<hr>
+
+<div class="judul" style="font-size:22px;">Titip Pesan</div>
+
+<input id="nama" placeholder="Nama">
+<textarea id="pesan" placeholder="Ucapan"></textarea>
+<button class="btn" onclick="kirimPesan()">Kirim</button>
+
+<div id="daftarPesan"></div>
+
+<hr>
+
+<div class="isi">
+Merupakan suatu kehormatan bagi kami apabila Anda berkenan hadir dan memberikan doa restu.
+</div>
+
+<div class="isi">
+Atas kehadirannya kami ucapkan terima kasih.
+</div>
+
+<div class="nama">Edi & Siti</div>
+
+<div class="isi">Wassalamu’alaikum Warahmatullahi Wabarakatuh</div>
+
+</div></section>
+
+<script>
+// musik
+document.addEventListener("click",()=>{
+document.getElementById("musik").play().catch(()=>{});
+},{once:true});
+
+// countdown
+const target=new Date("May 10, 2026 10:00:00").getTime();
+setInterval(()=>{
+let now=new Date().getTime();
+let s=target-now;
+if(s<=0)return;
+hari.innerHTML=Math.floor(s/86400000);
+jam.innerHTML=Math.floor((s/3600000)%24);
+menit.innerHTML=Math.floor((s/60000)%60);
+detik.innerHTML=Math.floor((s/1000)%60);
+},1000);
+
+// animasi scroll
+const fade=document.querySelectorAll('.fade-up');
+window.addEventListener('scroll',()=>{
+fade.forEach(el=>{
+if(el.getBoundingClientRect().top<window.innerHeight*0.85){
+el.classList.add('show');
+}
+});
+});
+
+// copy rekening
+function copyRek(){
+navigator.clipboard.writeText("0512309036");
+alert("Rekening disalin");
+}
+
+// pesan
+function kirimPesan(){
+let n=nama.value,p=pesan.value;
+if(!n||!p)return alert("Isi dulu");
+let d=JSON.parse(localStorage.getItem("tamu"))||[];
+d.push({n,p});
+localStorage.setItem("tamu",JSON.stringify(d));
+nama.value="";pesan.value="";
+tampil();
+}
+function tampil(){
+let d=JSON.parse(localStorage.getItem("tamu"))||[];
+daftarPesan.innerHTML="";
+d.reverse().forEach(x=>{
+daftarPesan.innerHTML+=`<div style="background:#fff;margin:10px;padding:10px;border-radius:10px;"><b>${x.n}</b><br>${x.p}</div>`;
+});
+}
+tampil();
+</script>
+
+</body>
+</html>
